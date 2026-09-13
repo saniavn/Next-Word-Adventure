@@ -38,7 +38,6 @@ Next Word Adventure helps middle school students understand how predictive text 
 
 Developed and piloted by **Saniya Vahedian Movahed** (Fall 2024).  
 Thanks to **Hanif Vahedian Movahed** and **Rachel Chenard** for UI feedback.  
-Supported by [AI Caring Institute](https://www.ai-caring.org/), **NSF Grant No. IIS-2112633**.
 
 ## Citation
 
