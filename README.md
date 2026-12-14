@@ -23,7 +23,7 @@ Next Word Adventure helps middle school students understand how predictive text 
 </tr>
 <tr>
   <td><img src="static/UI/original_ui.png" width="500" alt="Original Step 2 UI"></td>
-  <td><img src="static/UI/updated_ui.png" width="500" alt="Updated Step 2 UI"></td>
+  <td><img src="static/UI/newDec14.png" width="500" alt="Updated Step 2 UI"></td>
 </tr>
 </table>
 
@@ -37,7 +37,7 @@ Next Word Adventure helps middle school students understand how predictive text 
 ## Acknowledgments
 
 Developed and piloted by **Saniya Vahedian Movahed** (Fall 2024).  
-Thanks to **Hanif Vahedian Movahed** and **Rachel Chenard** for UI feedback.  
+Thanks to **Hanif Vahedian Movahed** and **Rachel Chenard** for UI feedback.
 
 ## Citation
 

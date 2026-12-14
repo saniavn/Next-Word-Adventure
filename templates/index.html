@@ -8,7 +8,7 @@
       body {
         font-family: "Comic Sans MS", cursive, sans-serif; /* Fun font */
         background-color: #d1f9fa; /* Light blue background */
-        background-image: url("{{ url_for("static", filename="images/Nov141111.jpg") }}");
+        /* background-image: url("{{ url_for('static', filename='images/Gemini_Generated_Image_3mblvw3mblvw3mbl.jpeg') }}"); */
         background-size: cover;
         background-repeat: no-repeat;
         color: #333;
@@ -17,14 +17,28 @@
         flex-direction: column;
         align-items: center;
       }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background-image: url("{{ url_for('static', filename='Gemini_Generated_Image_3mblvw3mblvw3mbl.jpeg') }}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
 
       h1 {
         color: #00796b;
         text-align: center;
         margin-top: 15px;
         margin-bottom: 25px;
+        /* Light card behind the title so it stays readable on a busy background */
+        background-color: rgba(255, 255, 255, 0.85);
+        padding: 8px 28px;
+        border-radius: 14px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
       }
-
       .step {
         display: flex;
         background-color: #ffffff;
@@ -414,8 +428,7 @@
       }
 
       .steps-container .right-step {
-        max-height: 80vh;
-        overflow: hidden;
+        height: auto;
       }
 
       /* step2 history box*/
@@ -508,6 +521,207 @@
       .continue-adventure-btn:hover {
         background-color: #1976d2 !important;
         transform: scale(1.02);
+      }
+
+      /* Step 3 diagram: shrinks to fit the box instead of being cut off */
+      .diagram-container {
+        display: flex;
+        justify-content: center;
+        margin: 15px 0;
+        max-width: 100%;
+      }
+
+      .prediction-diagram {
+        max-width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+
+      /* Step 3: guess tree. */
+      .tree-container {
+        flex-shrink: 0; /* keep the full height inside the Step 3 box */
+        margin: 10px 0;
+      }
+
+      #result > *:not(.tree-container) {
+        position: sticky;
+        left: 0;
+      }
+
+      /* Let wide content (the tree) scroll inside its box instead of stretching the page */
+      .steps-container > div,
+      .step3 > div,
+      #result {
+        min-width: 0;
+      }
+
+      .tree-diagram {
+        display: block;
+        margin: 0;
+        overflow: visible;
+      }
+
+      /* Step 3 top bar: context + Keep Guessing button, stays visible while scrolling */
+      #result > .result-actions {
+        position: sticky;
+        top: -10px; /* covers the box padding so nothing shows above it */
+        left: -10px;
+        z-index: 2;
+        flex-shrink: 0;
+        margin: -10px -10px 0 -10px;
+        padding: 10px 10px 4px 10px;
+        background-color: #e1f1e3;
+        border-bottom: 1px solid #c5dcc7;
+      }
+
+      /* Context and Keep Guessing button side by side on one row */
+      #result > .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 14px;
+        padding-bottom: 8px;
+      }
+
+      .result-actions p {
+        margin: 0;
+      }
+
+      .result-actions .continue-adventure-btn {
+        display: inline-block;
+        width: auto;
+        margin: 0;
+        padding: 7px 16px !important;
+        font-size: 15px !important;
+        border-radius: 18px;
+      }
+
+      .result-actions .continue-adventure-btn:hover {
+        transform: none;
+      }
+
+      .result-actions .stop-note {
+        flex-basis: 100%;
+      }
+
+      .stop-note {
+        background-color: #fff3e0;
+        border-left: 4px solid #fb8c00;
+        border-radius: 6px;
+        padding: 8px 10px;
+      }
+
+      .tree-toggle {
+        align-self: flex-start;
+        background-color: #ffffff !important;
+        color: #00796b !important;
+        border: 1px solid #00796b !important;
+        border-radius: 16px;
+        padding: 4px 12px !important;
+        margin: 4px 0;
+        font-size: 14px !important;
+        width: auto !important;
+      }
+
+      .tree-toggle:hover {
+        background-color: #e0f2f1 !important;
+      }
+
+      .tree-hint {
+        font-size: 14px;
+        color: #555;
+        margin: 4px 0;
+      }
+
+      /* Tablets and narrow windows: one column */
+      @media (max-width: 1000px) {
+        body {
+          padding-top: 45px;
+          background-size: 100% auto;
+        }
+
+        .steps-container {
+          grid-template-columns: 1fr;
+        }
+
+        .step1,
+        .step2,
+        .steps-container .right-step .step3 {
+          width: 100% !important;
+          height: auto !important;
+          min-height: 0 !important;
+          max-height: none !important;
+          box-sizing: border-box;
+        }
+
+        .steps-container .right-step {
+          height: auto !important;
+        }
+
+        #result,
+        #result1 {
+          width: 100% !important;
+        }
+
+        #result {
+          height: auto !important;
+          min-height: 200px;
+          max-height: 600px;
+        }
+      }
+
+      /* Phones */
+      @media (max-width: 600px) {
+        body {
+          padding: 50px 8px 10px 8px;
+        }
+
+        .extra-buttons {
+          position: absolute;
+        }
+
+        h1 {
+          font-size: 22px;
+          margin-bottom: 15px;
+        }
+
+        .step h2,
+        .step3 h2 {
+          font-size: 17px;
+          padding: 8px 0;
+        }
+
+        .step1 .input-container {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+        }
+
+        .step1 .input-container input,
+        input[type="text"] {
+          width: 100%;
+          margin-right: 0;
+          box-sizing: border-box;
+        }
+
+        .step2 .sentence-inputs {
+          flex-direction: column;
+        }
+
+        select#n {
+          display: block;
+          width: 100%;
+          margin: 5px 0;
+        }
+
+        .step3 .left button {
+          width: 100%;
+          margin: 4px 0;
+        }
+
+        .continue-adventure-btn {
+          width: 100%;
+        }
       }
     </style>
   </head>
@@ -610,7 +824,7 @@
               at the last word as a clue (which is 1 word) to predict the
               upcoming word.
             </small>
-            <select id="n" onchange="updateNgramSize()">
+            <select id="n">
               <option value="2">2 (Bigram)</option>
               <option value="3">3 (Trigram)</option>
               <option value="4">4 (4-gram)</option>
@@ -627,36 +841,15 @@
 
     <div class="extra-buttons">
       <span>Finish</span>
-      <button type="button" id="exit-button" onclick="openModal()"></button>
-    </div>
-
-    <div id="quizModal" class="modal">
-      <div class="modal-content">
-        <span class="close">&times;</span>
-        <h2>Share Your Thoughts Before You Leave</h2>
-
-        <p>
-          Do you think it's important for AI tools and tools like n-gram models
-          to be transparent about how they make predictions? Why or why not?
-        </p>
-        <textarea id="userFeedback" rows="4" style="width: 100%"></textarea>
-
-        <p>
-          Now, can you explain how the N-gram model decide what word come next?
-        </p>
-        <textarea
-          id="modelThinkingFeedback"
-          rows="4"
-          style="width: 100%"
-        ></textarea>
-        <button type="button" onclick="submitFeedback()">Submit</button>
-      </div>
+      <button
+        type="button"
+        id="exit-button"
+        onclick="window.location.href = '/'"
+      ></button>
     </div>
 
     <script>
       var currentNgramSize = 2; // Default
-      const urlParams = new URLSearchParams(window.location.search);
-      var userFile = urlParams.get("user_file");
       var currentNgramContext = "";
       var latestGuess = "";
       var predictionGenerator;
@@ -682,6 +875,15 @@
         document.getElementById("sentenceHistory").value = "";
       }
 
+      // Reads the sentences in the history box (nothing is saved on the server)
+      function getHistorySentences() {
+        return document
+          .getElementById("sentenceHistory")
+          .value.split("\n")
+          .map((s) => s.replace(/^- /, "")) // Remove the bullet points
+          .filter((s) => s.trim() !== "");
+      }
+
       function testPrediction() {
         const input_sentence = document.getElementById("input_sentence").value;
         const n = parseInt(document.getElementById("n").value);
@@ -698,10 +900,9 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            sentences: [],
+            sentences: getHistorySentences(),
             n: n,
             input_sentence: input_sentence,
-            user_file: userFile,
           }),
         })
           .then((response) => response.json())
@@ -717,8 +918,8 @@
 
               resultDiv.innerHTML = `
               <div style="padding: 10px; border-radius: 8px;">
-            <p><strong>My Guess:</strong> ${input_sentence} <span style="background-color: yellow;">${topGuess.word}</span></p>
-            ${tied ? `<p><small><em>Note: It's a tie! I'm also thinking of "${data.predictions[1].word}". Check Step 3 for the diagram!</em></small></p>` : ""}
+            <p><strong>My Guess:</strong> ${input_sentence} <span style="background-color: yellow;">${wordLabel(topGuess.word)}</span></p>
+            ${tied ? `<p><small><em>Note: It's a tie! I'm also thinking of "${wordLabel(data.predictions[1].word)}". Check Step 3 for the diagram!</em></small></p>` : ""}
             <p><small>Probability: ${(topGuess.probability * 100).toFixed(1)}%</small></p>
         </div>
     `;
@@ -731,14 +932,27 @@
           });
       }
 
-      function analyzeSentences() {
+      // The guess tree grows each time the student clicks "Keep Guessing"
+      let treeStartSentence = ""; // the sentence typed in Step 1 when the tree started
+      let guessHistory = []; // earlier guesses: { predictions, chosen }
+      let treeExpanded = false; // true when the student opened the whole long tree
+      let lastResultData = null; // so the tree can be redrawn when it is opened or closed
+      let currentRound = null;
+
+      function analyzeSentences(keepChain = false) {
+        // A new guess (not "Keep Guessing") starts a new tree
+        if (!keepChain) {
+          guessHistory = [];
+          treeExpanded = false;
+          treeStartSentence = document
+            .getElementById("input_sentence")
+            .value.trim();
+        }
+
         // Read from history and the current input box (in case they forgot to click Add)
-        const historyText = document.getElementById("sentenceHistory").value;
         const currentInput = document.getElementById("sentence1").value;
 
-        const sentences = historyText
-          .split("\n")
-          .map((s) => s.replace(/^- /, "")); // Remove the bullet points for backend processing
+        const sentences = getHistorySentences();
         if (currentInput.trim() !== "") {
           sentences.push(currentInput.trim());
         }
@@ -758,7 +972,6 @@
             sentences: validSentences,
             n,
             input_sentence,
-            user_file: userFile,
           }),
         })
           .then((response) => response.json())
@@ -774,173 +987,554 @@
 
       function displayResult(data) {
         const resultDiv = document.getElementById("result");
-        resultDiv.innerHTML = "<h2>Here's what the model thinks:</h2>";
-        resultDiv.innerHTML += `<p>The context: <span class="highlight">${data.highlight}</span></p>`;
+        const sentence = document.getElementById("input_sentence").value.trim();
+        resultDiv.innerHTML = "";
 
+        // On a tie, keep the first one (same as Step 1)
+        let highestPrediction = null;
         if (data.predictions.length > 0) {
-          const svgNamespace = "http://www.w3.org/2000/svg";
-          const svg = document.createElementNS(svgNamespace, "svg");
-          const startX = 150;
-          const startY = 50;
-          const predX = 400;
-          const spacing = 60;
-          const shiftUp = 20;
-          const calculatedHeight =
-            startY + data.predictions.length * spacing - shiftUp;
-
-          svg.setAttribute("width", "600");
-          svg.setAttribute("height", calculatedHeight.toString());
-
-          createCircle(svg, svgNamespace, startX, startY, data.highlight);
-
-          let explanationHtml = "<ul>";
-          data.predictions.forEach((pred, index) => {
-            const predY = startY + index * spacing - shiftUp;
-            createCircle(svg, svgNamespace, predX, predY, pred.word);
-
-            const radius1 = createCircle(
-              svg,
-              svgNamespace,
-              startX,
-              startY,
-              data.highlight,
-            );
-            const radius2 = createCircle(
-              svg,
-              svgNamespace,
-              predX,
-              predY,
-              pred.word,
-            );
-
-            createArrow(
-              svg,
-              svgNamespace,
-              startX,
-              startY,
-              predX,
-              predY,
-              radius1,
-              radius2,
-            );
-            createProbability(
-              svg,
-              svgNamespace,
-              startX,
-              startY,
-              predX,
-              predY,
-              `${(pred.probability * 100).toFixed(2)}%`,
-            );
-
-            explanationHtml += `<li>${pred.word} (${(pred.probability * 100).toFixed(2)}% sure) - ${data.highlight} ${pred.word} appears ${pred.count} times</li>`;
-          });
-
-          const diagramContainer = document.createElement("div");
-          diagramContainer.style.display = "flex";
-          diagramContainer.style.justifyContent = "center";
-          diagramContainer.style.marginTop = "20px";
-          diagramContainer.appendChild(svg);
-
-          resultDiv.appendChild(diagramContainer);
-
-          //  Find the highest probability prediction
-          let highestPrediction = data.predictions.reduce((a, b) =>
-            a.probability > b.probability ? a : b,
+          highestPrediction = data.predictions.reduce((a, b) =>
+            b.probability > a.probability ? b : a,
           );
+        }
 
-          //Save it to a global variable so the helper function can find it
+        // Top bar that stays visible while scrolling: the context, then the
+        // Keep Guessing button, or a note saying why the model stopped
+        const actions = document.createElement("div");
+        actions.className = "result-actions";
+        // Context with ". ! ?" shown with their names, like in the tree
+        const contextLabel = data.highlight
+          .split(" ")
+          .map((w) => wordLabel(w))
+          .join(" ");
+        actions.innerHTML = `<p>The context: <span class="highlight">${contextLabel}</span></p>`;
+        if (highestPrediction) {
           window.latestTopGuess = highestPrediction.word;
-
-          // Create the button element
+          currentRound = {
+            predictions: data.predictions,
+            chosen: highestPrediction.word,
+          };
           const continueBtn = document.createElement("button");
-          continueBtn.innerHTML = `Keep Guessing: Add "<strong>${window.latestTopGuess}</strong>" and continue?`;
+          continueBtn.innerHTML = `Keep Guessing: add "<strong>${wordLabel(window.latestTopGuess)}</strong>" ➜`;
           continueBtn.className = "continue-adventure-btn";
           continueBtn.onclick = keepGuessing;
+          actions.appendChild(continueBtn);
+        } else {
+          window.latestTopGuess = "";
+          currentRound = null;
+          const stopNote = document.createElement("p");
+          stopNote.className = "stop-note";
+          stopNote.innerHTML = data.ends_sentence
+            ? `<strong>The model stopped.</strong> In your sentences, "<span class="highlight">${contextLabel}</span>" only comes at the end of a sentence, so there is no next word to guess. Add more sentences in Step 2 to help it keep going.`
+            : `<strong>The model stopped.</strong> It has never seen a word come after "<span class="highlight">${contextLabel}</span>" in your sentences. Add more sentences in Step 2 to help it keep going.`;
+          actions.appendChild(stopNote);
+        }
+        resultDiv.appendChild(actions);
 
-          resultDiv.appendChild(continueBtn);
+        // The tree: the typed sentence, each earlier guess, and the current guess
+        const rounds = guessHistory.concat([
+          {
+            predictions: data.predictions,
+            chosen: highestPrediction ? highestPrediction.word : null,
+            isCurrent: true,
+          },
+        ]);
+        const contextCount = data.highlight
+          ? data.highlight.split(" ").length
+          : 0;
+        let hint =
+          "The model only uses the yellow context to guess. Grey words are not used.";
+        if (guessHistory.length > 0) {
+          hint +=
+            " Green words were added by the model. Faded words are guesses it did not pick.";
+        }
+        const hasPunctuation = rounds.some((round) =>
+          round.predictions.some((p) => punctuationNames[p.word]),
+        );
+        if (hasPunctuation) {
+          hint +=
+            ' A period (or "!" or "?") means the model guesses the sentence ends there, because that is what it saw in your sentences.';
+        }
+        const hintP = document.createElement("p");
+        hintP.className = "tree-hint";
+        hintP.textContent = hint;
+        resultDiv.appendChild(hintP);
 
+        lastResultData = data;
+
+        // Add the container first so the tree can be drawn to fit its width
+        const diagramContainer = document.createElement("div");
+        diagramContainer.className = "tree-container";
+        resultDiv.appendChild(diagramContainer);
+        const available = diagramContainer.clientWidth;
+        const typedWords = treeStartSentence.split(/\s+/).filter((w) => w);
+        const naturalWidth = (svgElement) =>
+          parseFloat(svgElement.getAttribute("width"));
+
+        // A shorter tree with only the newest steps: earlier ones become "…"
+        const pathWords = typedWords.concat(
+          guessHistory.map((round) => round.chosen),
+        );
+        const newestSteps = (keep) => {
+          const hidden = rounds.length - keep;
+          const sourceWord = pathWords[typedWords.length + hidden - 1];
+          return drawGuessTree(
+            ["…", sourceWord],
+            rounds.slice(hidden),
+            contextCount,
+          );
+        };
+
+        let svg = drawGuessTree(typedWords, rounds, contextCount);
+        let hiddenSteps = 0;
+        if (naturalWidth(svg) > available && rounds.length > 1) {
+          // The whole tree does not fit: find how many newest steps do
+          const minKeep = Math.min(
+            rounds.length - 1,
+            Math.max(2, contextCount),
+          );
+          let keep = minKeep;
+          for (let k = rounds.length - 1; k >= minKeep; k--) {
+            if (naturalWidth(newestSteps(k)) <= available) {
+              keep = k;
+              break;
+            }
+          }
+          hiddenSteps = rounds.length - keep;
+          svg = treeExpanded
+            ? drawGuessTree(typedWords, rounds, contextCount, available)
+            : newestSteps(keep);
+
+          // Button to open or close the whole tree
+          const toggle = document.createElement("button");
+          toggle.type = "button";
+          toggle.className = "tree-toggle";
+          toggle.textContent = treeExpanded
+            ? "Show only the newest steps"
+            : `Show the whole tree (${hiddenSteps} earlier ${hiddenSteps === 1 ? "step" : "steps"} hidden)`;
+          toggle.onclick = () => {
+            treeExpanded = !treeExpanded;
+            displayResult(lastResultData);
+          };
+          resultDiv.insertBefore(toggle, diagramContainer);
+        }
+        diagramContainer.appendChild(svg);
+
+        // A long tree makes the result box scroll sideways
+        if (resultDiv.scrollWidth > resultDiv.clientWidth) {
+          const scrollHint = document.createElement("p");
+          scrollHint.className = "tree-hint";
+          scrollHint.textContent =
+            "← Scroll sideways to see the start of the tree.";
+          resultDiv.appendChild(scrollHint);
+        }
+
+        if (highestPrediction) {
+          let explanationHtml = "<ul>";
+          data.predictions.forEach((pred) => {
+            explanationHtml += `<li>${wordLabel(pred.word)} (${formatPercent(pred.probability)} sure) - "${data.highlight} ${pred.word}" appears ${pred.count} ${pred.count === 1 ? "time" : "times"}</li>`;
+          });
           explanationHtml += "</ul>";
           explanationHtml += `<p><strong>How it works:</strong> The n-gram model starts by looking at your incomplete sentence and identifies the last N-1 words as the context. It then searches the memory for what usually follows.</p>`;
+          explanationHtml += `<p><strong>I guess your sentence is:</strong> "${sentence} ${highestPrediction.word}"</p>`;
 
-          const incompleteSentence =
-            document.getElementById("input_sentence").value;
-          explanationHtml += `<p><strong>I guess your sentence is:</strong> "${incompleteSentence} ${highestPrediction.word}"</p>`;
-
-          //Hold the text so it doesn't overwrite the SVG/Button it is just appended
           const textExplanation = document.createElement("div");
           textExplanation.innerHTML = explanationHtml;
           resultDiv.appendChild(textExplanation);
-        } else {
-          resultDiv.innerHTML += "<p>No predictions available.</p>";
+        }
+
+        // Open a long tree on the newest step. This runs after everything is added,
+        // and again after the browser lays out the page, because a vertical
+        // scrollbar can appear and make the box narrower.
+        const scrollTreeToEnd = () => {
+          resultDiv.scrollLeft = resultDiv.scrollWidth;
+        };
+        scrollTreeToEnd();
+        requestAnimationFrame(scrollTreeToEnd);
+
+        // Show the newest part of the tree: scroll down only if its last line is out of view
+        resultDiv.scrollTop = 0;
+        const treeBottom = diagramContainer.getBoundingClientRect().bottom;
+        const boxBottom = resultDiv.getBoundingClientRect().bottom;
+        if (treeBottom > boxBottom) {
+          resultDiv.scrollTop = treeBottom - boxBottom + 10;
         }
       }
 
-      function createCircle(
-        svg,
-        ns,
-        x,
-        y,
-        text,
-        strokeColor = "black",
-        fillColor = "white",
-        textColor = "black",
+      // Shows punctuation with its name, so students can find it in their sentences
+      const punctuationNames = {
+        ".": "period",
+        "!": "exclamation mark",
+        "?": "question mark",
+      };
+      function wordLabel(word) {
+        return punctuationNames[word]
+          ? `${word} (${punctuationNames[word]})`
+          : word;
+      }
+
+      // Formats 0.3333 as "33.3%" and 0.25 as "25%"
+      function formatPercent(probability) {
+        return `${parseFloat((probability * 100).toFixed(1))}%`;
+      }
+
+      // Draws the guess tree from left to right.
+      let diagramCount = 0;
+      function drawGuessTree(
+        startWords,
+        rounds,
+        contextCount,
+        maxWidth = Infinity,
       ) {
-        const padding = 10;
-        const textWidth = measureText(text);
-        const radius = Math.max(20, textWidth / 2 + padding);
+        const ns = "http://www.w3.org/2000/svg";
+        const fontSize = 16;
+        const percentSize = 14;
+        const boxHeight = 36;
+        const rowStep = 52; // vertical distance between branches
+        const wordGap = 10; // gap between the typed words
+        // Room for the arrows and percentages
+        const branchGapMany = 115;
+        const branchGapOne = 75;
+        const margin = 12;
+        const fadedOpacity = 0.4;
+        const minScale = 0.8;
+        const id = `t${++diagramCount}`;
+        const boxWidthAt = (text, scale) =>
+          Math.max(
+            48 * scale,
+            measureText(text, fontSize * scale) + 28 * scale,
+          );
 
-        const circle = document.createElementNS(ns, "circle");
-        circle.setAttribute("cx", x);
-        circle.setAttribute("cy", y);
-        circle.setAttribute("r", radius);
-        circle.setAttribute("fill", fillColor);
-        circle.setAttribute("stroke", strokeColor);
+        // Order each step's words: the picked word on the middle line,
+        // the others alternating above and below, most likely closest
+        const columns = rounds
+          .filter((round) => round.predictions.length > 0)
+          .map((round) => {
+            const others = round.predictions
+              .filter((p) => p.word !== round.chosen)
+              .sort((a, b) => b.probability - a.probability);
+            const items = [];
+            const picked = round.predictions.find(
+              (p) => p.word === round.chosen,
+            );
+            items.push({ pred: picked, row: 0, isChosen: true });
+            others.forEach((pred, i) => {
+              const distance = Math.floor(i / 2) + 1;
+              items.push({
+                pred,
+                row: i % 2 === 0 ? -distance : distance,
+                isChosen: false,
+              });
+            });
+            return {
+              items,
+              isCurrent: !!round.isCurrent,
+              gap: items.length > 1 ? branchGapMany : branchGapOne,
+            };
+          });
 
-        const textElement = document.createElementNS(ns, "text");
-        textElement.setAttribute("x", x);
-        textElement.setAttribute("y", y + radius / 2);
-        textElement.setAttribute("text-anchor", "middle");
-        textElement.setAttribute("fill", textColor);
-        textElement.textContent = text;
+        // Which words on the middle line are the context (the last N-1 words of the sentence)
+        const pathLength =
+          startWords.length + columns.filter((c) => !c.isCurrent).length;
+        const isContext = (pathIndex) => pathIndex >= pathLength - contextCount;
 
-        svg.appendChild(circle);
-        svg.appendChild(textElement);
+        // Typed words outside the context are plain grey text (no box),
+        // because the model does not use them for its guess
+        const startWordWidth = (i, scale) =>
+          isContext(i)
+            ? boxWidthAt(startWords[i], scale)
+            : measureText(startWords[i], fontSize * scale) + 4 * scale;
+        const columnWidth = (column, scale) =>
+          Math.max(
+            ...column.items.map((item) =>
+              boxWidthAt(wordLabel(item.pred.word), scale),
+            ),
+          );
 
-        return radius;
-      }
+        // Size of each part. shrink is how much smaller each older step gets.
+        const N = columns.length;
+        const scaleFor = (age, shrink) =>
+          Math.max(minScale, Math.pow(shrink, age));
+        const startAge = N;
+        const columnAge = (c) => N - 1 - c;
+        const totalWidth = (shrink) => {
+          const s0 = scaleFor(startAge, shrink);
+          let w = margin * 2;
+          startWords.forEach((word, i) => {
+            w += startWordWidth(i, s0) + (i > 0 ? wordGap * s0 : 0);
+          });
+          columns.forEach((column, c) => {
+            const sc = scaleFor(columnAge(c), shrink);
+            w += column.gap * sc + columnWidth(column, sc);
+          });
+          return w;
+        };
+        // Use the gentlest shrinking that fits (shrink = 1 means no shrinking)
+        let shrink = 1;
+        if (totalWidth(1) > maxWidth) {
+          let low = 0;
+          let high = 1;
+          for (let i = 0; i < 20; i++) {
+            const mid = (low + high) / 2;
+            if (totalWidth(mid) <= maxWidth) low = mid;
+            else high = mid;
+          }
+          shrink = low;
+        }
+        const startScale = scaleFor(startAge, shrink);
+        columns.forEach((column, c) => {
+          column.scale = scaleFor(columnAge(c), shrink);
+        });
 
-      function createArrow(svg, ns, x1, y1, x2, y2, radius1, radius2) {
-        const dx = x2 - x1;
-        const dy = y2 - y1;
-        const angle = Math.atan2(dy, dx);
+        // Horizontal positions
+        let x = margin;
+        const startWidths = startWords.map((word, i) =>
+          startWordWidth(i, startScale),
+        );
+        const startX = startWidths.map((w) => {
+          const left = x;
+          x += w + wordGap * startScale;
+          return left;
+        });
+        let right = startWords.length ? x - wordGap * startScale : margin;
+        columns.forEach((column) => {
+          column.width = columnWidth(column, column.scale);
+          column.x = right + column.gap * column.scale;
+          right = column.x + column.width;
+        });
+        const width = right + margin;
 
-        const startX = x1 + radius1 * Math.cos(angle);
-        const startY = y1 + radius1 * Math.sin(angle);
-        const endX = x2 - radius2 * Math.cos(angle);
-        const endY = y2 - radius2 * Math.sin(angle);
+        // Vertical positions: room for the tallest step above and below the middle line
+        let above = boxHeight / 2;
+        let below = boxHeight / 2;
+        columns.forEach((column) => {
+          column.items.forEach((item) => {
+            const offset = item.row * rowStep * column.scale;
+            const half = (boxHeight * column.scale) / 2;
+            above = Math.max(above, half - offset);
+            below = Math.max(below, half + offset);
+          });
+        });
+        const centerY = margin + above;
+        const height = centerY + below + margin;
 
-        const arrow = document.createElementNS(ns, "line");
-        arrow.setAttribute("x1", startX);
-        arrow.setAttribute("y1", startY);
-        arrow.setAttribute("x2", endX);
-        arrow.setAttribute("y2", endY);
-        arrow.setAttribute("stroke", "black");
-        arrow.setAttribute("stroke-width", "2");
-        arrow.setAttribute("marker-end", "url(#arrowhead)");
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        svg.setAttribute("width", width);
+        svg.setAttribute("height", height);
+        svg.setAttribute("class", "tree-diagram");
+        svg.setAttribute("role", "img");
 
-        svg.appendChild(arrow);
-      }
+        const make = (tag, attrs, parent = svg) => {
+          const el = document.createElementNS(ns, tag);
+          for (const [key, value] of Object.entries(attrs)) {
+            el.setAttribute(key, value);
+          }
+          parent.appendChild(el);
+          return el;
+        };
 
-      function createProbability(svg, ns, x1, y1, x2, y2, text) {
-        const midX = (x1 + x2) / 2;
-        const midY = (y1 + y2) / 2;
-        const textElement = document.createElementNS(ns, "text");
-        textElement.setAttribute("x", midX);
-        textElement.setAttribute("y", midY - 10);
-        textElement.setAttribute("text-anchor", "middle");
-        textElement.textContent = text;
-        svg.appendChild(textElement);
+        // Arrowheads, one per color and size
+        const defs = make("defs", {});
+        const markers = {};
+        const arrowhead = (color, scale) => {
+          const key = `${color}-${Math.round(scale * 20)}`;
+          if (!markers[key]) {
+            const markerId = `${id}-m${Object.keys(markers).length}`;
+            const size = 10 * Math.max(scale, 0.6);
+            const marker = make(
+              "marker",
+              {
+                id: markerId,
+                viewBox: "0 0 10 10",
+                refX: 9,
+                refY: 5,
+                markerWidth: size,
+                markerHeight: size,
+                markerUnits: "userSpaceOnUse",
+                orient: "auto",
+              },
+              defs,
+            );
+            make("path", { d: "M0,0 L10,5 L0,10 z", fill: color }, marker);
+            markers[key] = markerId;
+          }
+          return `url(#${markers[key]})`;
+        };
+
+        const drawBox = (parent, left, cy, w, text, fill, stroke, scale) => {
+          const h = boxHeight * scale;
+          make(
+            "rect",
+            {
+              x: left,
+              y: cy - h / 2,
+              width: w,
+              height: h,
+              rx: h / 2,
+              fill,
+              stroke,
+              "stroke-width": 2 * Math.max(scale, 0.7),
+            },
+            parent,
+          );
+          const label = make(
+            "text",
+            {
+              x: left + w / 2,
+              y: cy,
+              "text-anchor": "middle",
+              "dominant-baseline": "central",
+              "font-size": fontSize * scale,
+              fill: "#222",
+            },
+            parent,
+          );
+          label.textContent = text;
+        };
+
+        const linesGroup = make("g", {});
+        const boxes = make("g", {});
+
+        // 1. The typed words: grey text, except the context, which gets a yellow box
+        startWords.forEach((word, i) => {
+          if (isContext(i)) {
+            drawBox(
+              boxes,
+              startX[i],
+              centerY,
+              startWidths[i],
+              word,
+              "#ffff00",
+              "#333",
+              startScale,
+            );
+          } else {
+            const label = make(
+              "text",
+              {
+                x: startX[i] + 2 * startScale,
+                y: centerY,
+                "dominant-baseline": "central",
+                "font-size": fontSize * startScale,
+                fill: "#888",
+              },
+              boxes,
+            );
+            label.textContent = word;
+          }
+        });
+
+        // 2. Each guess step
+        let sourceRight = startWords.length
+          ? startX[startWords.length - 1] + startWidths[startWords.length - 1]
+          : margin;
+        let previousColumnRight = sourceRight;
+        columns.forEach((column, c) => {
+          const pathIndex = startWords.length + c;
+          const scale = column.scale;
+          const gap = column.gap * scale;
+          const topProbability = Math.max(
+            ...column.items.map((i) => i.pred.probability),
+          );
+          column.items.forEach((item) => {
+            const y = centerY + item.row * rowStep * scale;
+            const faded = !column.isCurrent && !item.isChosen;
+            const strong = column.isCurrent
+              ? item.pred.probability === topProbability
+              : item.isChosen;
+            const color = strong ? "#2e7d32" : "#666";
+            const group = make(
+              "g",
+              faded ? { opacity: fadedOpacity } : {},
+              linesGroup,
+            );
+            const boxGroup = make(
+              "g",
+              faded ? { opacity: fadedOpacity } : {},
+              boxes,
+            );
+            const endX = column.x - 3 * scale;
+
+            // Straight from the picked word past the widest box in its step, then curve
+            make(
+              "path",
+              {
+                d: `M ${sourceRight} ${centerY} L ${previousColumnRight} ${centerY} C ${previousColumnRight + gap * 0.5} ${centerY}, ${endX - gap * 0.5} ${y}, ${endX} ${y}`,
+                fill: "none",
+                stroke: color,
+                "stroke-width":
+                  (1.5 + 4 * item.pred.probability) * Math.max(scale, 0.7),
+                "marker-end": arrowhead(color, scale),
+              },
+              group,
+            );
+
+            // Percentage: above the arrow for words above or on the middle line, below for words below
+            {
+              const size = Math.max(9, percentSize * scale);
+              const percent = make(
+                "text",
+                {
+                  x: endX - 12 * scale,
+                  y: item.row > 0 ? y + 4 + size : y - 6 * scale,
+                  "text-anchor": "end",
+                  "font-size": size,
+                  "font-weight": strong ? "bold" : "normal",
+                  fill: color,
+                },
+                group,
+              );
+              percent.textContent = formatPercent(item.pred.probability);
+            }
+
+            let fill = "#ffffff";
+            if (item.isChosen && !column.isCurrent) {
+              fill = isContext(pathIndex) ? "#ffff00" : "#c8e6c9";
+            } else if (column.isCurrent && strong) {
+              fill = "#c8e6c9";
+            }
+            drawBox(
+              boxGroup,
+              column.x,
+              y,
+              boxWidthAt(wordLabel(item.pred.word), scale),
+              wordLabel(item.pred.word),
+              fill,
+              item.isChosen && !column.isCurrent && isContext(pathIndex)
+                ? "#333"
+                : color,
+              scale,
+            );
+          });
+          sourceRight =
+            column.x + boxWidthAt(wordLabel(column.items[0].pred.word), scale);
+          previousColumnRight = column.x + column.width;
+        });
+
+        const sentenceSoFar = startWords
+          .concat(
+            columns
+              .filter((c) => !c.isCurrent)
+              .map((c) => c.items[0].pred.word),
+          )
+          .join(" ");
+        const current = columns.find((c) => c.isCurrent);
+        svg.setAttribute(
+          "aria-label",
+          `Sentence so far: "${sentenceSoFar}". ` +
+            (current
+              ? "Next word guesses: " +
+                current.items
+                  .map(
+                    (i) =>
+                      `${wordLabel(i.pred.word)} ${formatPercent(i.pred.probability)}`,
+                  )
+                  .join(", ")
+              : "The model has no guess for the next word."),
+        );
+
+        return svg;
       }
 
       function prepareDiagram(data) {
@@ -970,13 +1564,12 @@
         }
       }
 
-      const fontSize = "16px";
-      const fontFamily = "Arial";
-
-      function measureText(text) {
-        let canvas = document.createElement("canvas");
-        let context = canvas.getContext("2d");
-        context.font = `${fontSize} ${fontFamily}`;
+      // Measures text in the same font the page uses (not Arial), so boxes fit the words
+      const measureCanvas = document.createElement("canvas");
+      function measureText(text, size = 16) {
+        const context = measureCanvas.getContext("2d");
+        const family = getComputedStyle(document.body).fontFamily;
+        context.font = `${size}px ${family}`;
         return context.measureText(text).width;
       }
 
@@ -1003,19 +1596,24 @@
             document.getElementById("input_sentence").value;
 
           const ngramText = "N-gram: " + pred.ngramContext;
-          const guessText = `Word Guess: ${pred.word}`;
+          const guessText = `Word Guess: ${wordLabel(pred.word)}`;
           const combinedText = `${incompleteSentence} ${pred.word}`;
 
           const ngramWidth = measureText(ngramText) + 20;
           const guessWidth = measureText(guessText) + 20;
           const sentenceWidth = measureText(combinedText) + 20;
 
-          const svgWidth = ngramWidth + guessWidth + sentenceWidth + 140;
+          const svgWidth = ngramWidth + guessWidth + sentenceWidth;
           const svgHeight = 50;
 
           const diagram = document.createElementNS(svgNamespace, "svg");
-          diagram.setAttribute("width", svgWidth);
-          diagram.setAttribute("height", svgHeight);
+          diagram.setAttribute("width", svgWidth + 2);
+          diagram.setAttribute("height", svgHeight + 2);
+          diagram.setAttribute(
+            "viewBox",
+            `-1 -1 ${svgWidth + 2} ${svgHeight + 2}`,
+          );
+          diagram.setAttribute("class", "prediction-diagram");
 
           appendSvgElement(
             diagram,
@@ -1105,8 +1703,8 @@
       function updateNgramContext() {
         const input_sentence = document.getElementById("input_sentence").value;
         const n = parseInt(document.getElementById("n").value);
-        const words = input_sentence.split(" ");
-        currentNgramContext = words.slice(-n).join(" ");
+        const words = input_sentence.trim().split(/\s+/);
+        currentNgramContext = words.slice(-(n - 1)).join(" "); // the last N-1 words
       }
 
       document
@@ -1116,84 +1714,19 @@
         .getElementById("n")
         .addEventListener("change", updateNgramContext);
 
-      function submitFeedback() {
-        var feedback = document.getElementById("userFeedback").value;
-        var modelThinkingFeedback = document.getElementById(
-          "modelThinkingFeedback",
-        ).value;
-
-        if (feedback.trim() === "" || modelThinkingFeedback.trim() === "") {
-          alert(
-            "Please provide feedback for both questions before submitting.",
-          );
-          return;
+      // "Keep Guessing": add the top guess to the sentence and guess again
+      function keepGuessing() {
+        const input = document.getElementById("input_sentence");
+        if (!window.latestTopGuess) return;
+        if (currentRound) {
+          guessHistory.push(currentRound);
         }
-
-        const feedbackData = {
-          userFile: userFile,
-          generalFeedback: feedback,
-          modelThinkingFeedback: modelThinkingFeedback,
-        };
-
-        fetch("/submit_feedback", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(feedbackData),
-        })
-          .then((response) => response.json())
-          .then((data) => {
-            if (data.success) {
-              fetch("/download_and_delete", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ userFile }),
-              })
-                .then((response) => response.blob())
-                .then((blob) => {
-                  let url = window.URL.createObjectURL(blob);
-                  let a = document.createElement("a");
-                  a.href = url;
-                  a.download = userFile;
-                  document.body.appendChild(a);
-                  a.click();
-                  a.remove();
-                  window.URL.revokeObjectURL(url);
-
-                  alert(
-                    "Thank you for your feedback and your file has been downloaded.",
-                  );
-                  window.location.href = "/";
-                })
-                .catch((error) => {
-                  console.error("Error downloading the file:", error);
-                  alert("Failed to download the file.");
-                });
-            } else {
-              alert("Failed to submit feedback: " + data.error);
-            }
-          })
-          .catch((error) => {
-            console.error("Error:", error);
-            alert("Failed to submit feedback due to an error.");
-          });
-      }
-
-      function openModal() {
-        var modal = document.getElementById("quizModal");
-        if (modal) {
-          modal.style.display = "block";
-
-          var closeButton = document.querySelector(".modal .close");
-          closeButton.onclick = function () {
-            modal.style.display = "none";
-          };
-
-          window.onclick = function (event) {
-            if (event.target == modal) {
-              modal.style.display = "none";
-            }
-          };
-        }
+        // Punctuation attaches to the word before it ("blue."), other words get a space
+        const word = window.latestTopGuess;
+        input.value = /^[.!?]$/.test(word)
+          ? input.value.trim() + word
+          : input.value.trim() + " " + word;
+        analyzeSentences(true);
       }
 
       document.addEventListener("DOMContentLoaded", function () {
