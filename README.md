@@ -23,7 +23,7 @@ Next Word Adventure helps middle school students understand how predictive text 
 </tr>
 <tr>
   <td><img src="static/UI/original_ui.png" width="500" alt="Original Step 2 UI"></td>
-  <td><img src="static/UI/newDec14.png" width="500" alt="Updated Step 2 UI"></td>
+  <td><img src="static/UI/newDc14.png" width="500" alt="Updated Step 2 UI"></td>
 </tr>
 </table>
 
