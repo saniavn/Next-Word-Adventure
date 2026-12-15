@@ -8,7 +8,7 @@
       body {
         font-family: "Comic Sans MS", cursive, sans-serif; /* Fun font */
         background-color: #d1f9fa; /* Light blue background */
-        /* background-image: url("{{ url_for('static', filename='images/Gemini_Generated_Image_3mblvw3mblvw3mbl.jpeg') }}"); */
+        background-image: url("{{ url_for("static", filename="images/Nov141111.jpg") }}");
         background-size: cover;
         background-repeat: no-repeat;
         color: #333;
@@ -17,28 +17,14 @@
         flex-direction: column;
         align-items: center;
       }
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        background-image: url("{{ url_for('static', filename='Gemini_Generated_Image_3mblvw3mblvw3mbl.jpeg') }}");
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-      }
 
       h1 {
         color: #00796b;
         text-align: center;
         margin-top: 15px;
         margin-bottom: 25px;
-        /* Light card behind the title so it stays readable on a busy background */
-        background-color: rgba(255, 255, 255, 0.85);
-        padding: 8px 28px;
-        border-radius: 14px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
       }
+
       .step {
         display: flex;
         background-color: #ffffff;
@@ -537,7 +523,9 @@
         overflow: visible;
       }
 
-      /* Step 3: guess tree. */
+      /* Step 3: guess tree. When it is wider than the box, the whole result box
+         scrolls sideways (like it scrolls up and down). Everything except the tree
+         stays pinned on the left, so only the tree moves. */
       .tree-container {
         flex-shrink: 0; /* keep the full height inside the Step 3 box */
         margin: 10px 0;
@@ -1733,5 +1721,6 @@
         // Initialization if needed
       });
     </script>
-  </body>
+  {% include "_credit_footer.html" %}
+</body>
 </html>

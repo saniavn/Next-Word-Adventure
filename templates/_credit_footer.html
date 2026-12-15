@@ -1,0 +1,24 @@
+<style>
+    #credit-footer {
+        position: fixed;
+        left: 50%;
+        bottom: 6px;
+        transform: translateX(-50%);
+        z-index: 900;
+        padding: 3px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.75);
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        color: #333;
+        white-space: nowrap;
+    }
+    #credit-footer a {
+        color: #2e7d32;
+    }
+</style>
+<div id="credit-footer">
+    Next Word Adventure, created by {{ credit.author }}{% if credit.affiliation %}, {{ credit.affiliation }}{% endif %}
+    &middot; <a href="/lesson_materials#for-teachers">How to cite</a>
+    {% if credit.github_url %}&middot; <a href="{{ credit.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+</div>

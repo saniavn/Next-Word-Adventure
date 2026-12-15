@@ -1,350 +1,366 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>N-gram Adventure: Warm-up</title>
     <style>
-      body {
-        font-family:
-          "Comic Sans MS", "Comic Neue", sans-serif; /*'Comic Sans MS', cursive, sans-serif;  'Open Sans', Arial, sans-serif;  Fun font-- Not phone friendly */
-        background-color: #d1f9fa; /* Light blue background e0f7fa*/
-        /* background-image: url("{{ url_for('static', filename='images/Gemini_Generated_Image_3mblvw3mblvw3mbl.jpeg') }}"); */
 
-        color: #333;
-        padding: 20px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-      h1 {
-        color: #00796b;
-        margin-bottom: 20px;
-        text-align: center;
-      }
-
-      .container {
-        display: flex;
-        width: 100%;
-        max-width: 1200px;
-      }
-      .left {
-        flex: 1;
-        background-color: #ffd685;
-        border-radius: 10px;
-        padding: 10px;
-        margin-right: 25px;
-        box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
-      }
-      .left h2 {
-        text-align: center;
-      }
-      .right {
-        flex: 2;
-        background-color: #ffffff;
-        border-radius: 10px;
-        padding: 20px;
-        box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
-      }
-      h2 {
-        color: #00796b;
-      }
-
-      /* Flexbox for inputs */
-      .input-container {
-        display: flex;
-
-        align-items: center;
-        margin-top: 10px; /* Add some space above */
-      }
-      .input-container input {
-        font-size: 18px;
-      }
-      .input-container label {
-        margin-right: 10px;
-      }
-      input,
-      select,
-      button {
-        width: 90%;
-        padding: 10px;
-        border-radius: 5px;
-        border: 1px solid #ccc;
-        margin-top: 10px;
-      }
-      button {
-        background-color: #4caf50;
-        color: white;
-        border: none;
-        cursor: pointer;
-        font-size: 18px;
-        padding: 10px 20px;
-        width: auto;
-        transition: background-color 0.3s;
-      }
-
-      button:hover {
-        background-color: #45a049;
-      }
-      #result {
-        margin-top: 20px;
-        background-color: #f0f0f0;
-        padding: 10px;
-        border-radius: 5px;
-      }
-      .mascot {
-        width: 100px;
-        margin: 20px;
-      }
-
-      .logo-img {
-        width: 100%;
-        max-width: 200px;
-        margin-bottom: 90px;
-        margin: 0 auto;
-        display: block;
-      }
-      select {
-        width: auto;
-        max-width: 320px;
-        padding: 10px;
-        font-size: 18px;
-        border-radius: 5px;
-        border: 1px solid #ccc;
-        margin-left: 10px;
-      }
-      .next-button-container {
-        display: flex;
-        justify-content: flex-end;
-        width: 100%;
-        max-width: 1200px;
-        padding-right: 20px;
-      }
-
-      .next-button {
-        margin-top: 20px;
-        /* align-self: flex-end; /* Align to the right */
-        /* left: -100; */
-        background-color: #4caf50;
-        color: white;
-      }
-      .next-button:disabled {
-        background-color: #cccccc; /* Disabled color */
-        color: #666666;
-        cursor: not-allowed;
-      }
-
-      .button-start {
-        background-color: #4caf50;
-        color: white;
-        border: none;
-        cursor: pointer;
-        font-size: 18px;
-        padding: 10px 20px;
-        width: auto;
-        transition: background-color 0.3s;
-        display: block;
-        margin: 20px auto;
-      }
-
-      .button-predict {
-        margin-top: 20px;
-        float: right;
-      }
-
-      /* Prediction result container */
-      #predictionResult {
-        margin-top: 20px;
-        background-color: #f0f0f0;
-        padding: 10px;
-        border-radius: 5px;
-        min-height: 100px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #999;
-        font-style: italic;
-        font-size: 18px;
-      }
-
-      /* Modal Style */
-      #questionModal {
-        display: none;
-        position: fixed;
-        z-index: 1000;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.5);
-      }
-      #questionModalContent {
-        background-color: white;
-        margin: 15% auto;
-        padding: 20px;
-        border-radius: 10px;
-        width: 80%;
-        max-width: 700px;
-        text-align: center;
-      }
-
-      .privacy-note {
-        background-color: rgba(255, 255, 255, 0.7);
-        border-radius: 8px;
-        padding: 12px 15px;
-        margin-top: 20px;
-        font-size: 15px;
-        line-height: 1.5;
-      }
-      .privacy-note h3 {
-        color: #00796b;
-        margin: 0 0 8px 0;
-        text-align: center;
-      }
-      .privacy-note p {
-        margin: 0 0 8px 0;
-      }
-
-      /* Tablets and phones: stack the two panels */
-      @media (max-width: 800px) {
         body {
-          padding: 12px;
+            font-family:   'Comic Sans MS', 'Comic Neue', sans-serif; /*'Comic Sans MS', cursive, sans-serif;  'Open Sans', Arial, sans-serif;  Fun font-- Not phone friendly */
+            background-color: #d1f9fa; /* Light blue background e0f7fa*/
+            color: #333;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
         h1 {
-          font-size: 26px;
+            color: #00796b;
+            margin-bottom: 20px;
+            text-align: center;
         }
+
         .container {
-          flex-direction: column;
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
         }
         .left {
-          margin-right: 0;
-          margin-bottom: 20px;
+            flex: 1;
+            background-color: #ffd685;
+            border-radius: 10px;
+            padding: 10px;
+            margin-right: 25px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        .left h2 {
+            text-align: center;
         }
         .right {
-          padding: 15px;
+            flex: 2;
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
         }
-        #sentenceSelect {
-          display: block;
-          width: 100%;
-          max-width: 100%;
-          margin-left: 0;
-          font-size: 16px;
+        h2 {
+            color: #00796b;
         }
-        .button-predict {
-          float: none;
-          width: 100%;
+
+        /* Flexbox for inputs */
+        .input-container {
+            display: flex;
+
+            align-items: center;
+            margin-top: 10px; /* Add some space above */
+        }
+        .input-container input{
+          font-size: 18px;
+        }
+        .input-container label {
+            margin-right: 10px;
+        }
+        input, select, button {
+            width: 90%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 10px 20px;
+            width: auto;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+        #result {
+            margin-top: 20px;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .mascot {
+            width: 100px;
+            margin: 20px;
+        }
+
+        .logo-img {
+            width: 100%;
+            max-width: 200px;
+            margin-bottom: 90px;
+            margin:0 auto;
+            display: block;
+        }
+        select {
+            width: auto;
+            max-width: 320px;
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-left: 10px;
         }
         .next-button-container {
-          padding-right: 0;
+            display: flex;
+            justify-content: flex-end;
+            width: 100%;
+            max-width: 1200px;
+            padding-right: 20px;
         }
-      }
+
+        .next-button {
+            margin-top: 20px;
+            /* align-self: flex-end; /* Align to the right */
+           /* left: -100; */
+           background-color: #4CAF50;
+           color: white;
+
+        }
+        .next-button:disabled {
+            background-color: #cccccc; /* Disabled color */
+            color: #666666;
+            cursor: not-allowed;
+        }
+
+        .button-start {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 10px 20px;
+            width: auto;
+            transition: background-color 0.3s;
+            display: block;
+            margin: 20px auto;
+        }
+
+        .button-predict {
+            margin-top: 20px;
+            float: right;
+        }
+
+        /* Prediction result container */
+        #predictionResult {
+            margin-top: 20px;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-style: italic;
+            font-size: 18px;
+        }
+
+        /* Modal Style */
+        #questionModal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        #questionModalContent {
+            background-color: white;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 700px;
+            text-align: center;
+
+        }
+
+
+
+    
+        .privacy-note {
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-top: 20px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .privacy-note h3 {
+            color: #00796b;
+            margin: 0 0 8px 0;
+            text-align: center;
+        }
+        .privacy-note p {
+            margin: 0 0 8px 0;
+        }
+        .privacy-note .credit-note {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #c9c9c9;
+        }
+        .privacy-note .credit-note h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+        .privacy-note .credit-note p {
+            font-size: 14px;
+            color: #444;
+        }
+        .privacy-note .credit-note a {
+            color: #00796b;
+            font-weight: bold;
+        }
+        #materials-link {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+        #materials-link:hover {
+            background-color: #45a049;
+        }
+
+
+        /* Tablets and phones: stack the two panels */
+        @media (max-width: 800px) {
+            body {
+                padding: 12px;
+            }
+            h1 {
+                font-size: 26px;
+            }
+            .container {
+                flex-direction: column;
+            }
+            .left {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            .right {
+                padding: 15px;
+            }
+            #sentenceSelect {
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                margin-left: 0;
+                font-size: 16px;
+            }
+            .button-predict {
+                float: none;
+                width: 100%;
+            }
+            .next-button-container {
+                padding-right: 0;
+            }
+        }
+
     </style>
-  </head>
-  <body>
-    <h1>Next Word Adventure</h1>
+</head>
+<body>
+    <a id="materials-link" href="/lesson_materials">Lesson Materials</a>
+    <h1> Next Word Adventure</h1>
     <div class="container">
-      <div class="left">
-        <img
-          src="{{ url_for('static', filename='images/177.jpg') }}"
-          alt="Next Word Adventure logo"
-          class="logo-img"
-        />
-        <div class="privacy-note">
-          <h3>Privacy Note</h3>
-          <p>
-            Next Word Adventure does not ask for your name or any other personal
-            information.
-          </p>
-          <p>
-            The sentences you type are used only to make a guess while you are
-            on the page. They are not saved, and they disappear when you leave
-            or refresh the page.
-          </p>
+        <div class="left">
+          <img src="{{ url_for('static', filename='images/177.jpg') }}" alt="Next Word Adventure logo" class="logo-img">
+          <div class="privacy-note">
+            <h3>Privacy Note</h3>
+            <p>Next Word Adventure does not ask for your name or any other personal information.</p>
+            <p>The sentences you type are used only to make a guess while you are on the page. They are not saved, and they disappear when you leave or refresh the page.</p>
+            <div class="credit-note">
+              <h3>For Teachers, Researchers, and Developers</h3>
+              <p>Next Word Adventure is freely available for educational use. If you use this tool or build upon its design in your teaching, research, or software development, please acknowledge the original work and cite the associated paper. <a href="/lesson_materials#for-teachers">How to cite</a></p>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="right">
-        <h2>Welcome to the Next Word Adventure!</h2>
-        <p>
-          <strong>Next Word Adventure</strong> is an educational web application
-          that teaches how computers predict the next word in a sentence. The
-          Next Word Adventure uses something called an
-          <strong>N-gram</strong> model to guess what word comes next. This is
-          similar to how you might guess the next word in a story you're
-          reading.
-        </p>
 
-        <p>
-          Pick an example from the list of unfinished sentences below and click
-          on the <strong>Guess the Next Word</strong> button to see the
-          computer's suggestion for the next word.
-        </p>
+        <div class="right">
+          <h2>Welcome to the Next Word Adventure!</h2>
+<p><strong>Next Word Adventure</strong> is an educational web application that teaches how computers predict the next word in a sentence. The Next Word Adventure uses something called an <strong>N-gram</strong> model to guess what word comes next. This is similar to how you might guess the next word in a story you're reading.</p>
 
-        <label for="sentenceSelect">Pick a sentence:</label>
-        <select id="sentenceSelect">
-          <option value="">--Choose an unfinished sentence--</option>
-          <option value="The Earth is">"The Earth is ..."</option>
-          <option value="The Stegosaurus's brain was as small as a">
-            "The Stegosaurus's brain was as small as a ..."
-          </option>
-          <option value="Giraffes have the same number of neck bones as">
-            "Giraffes have the same number of neck bones as ..."
-          </option>
-          <option value="The most popular sport in the world is">
-            "The most popular sport in the world is ..."
-          </option>
-          <option value="Anime characters often have colorful">
-            "Anime characters often have colorful ..."
-          </option>
-        </select>
 
-        <button onclick="showPrediction()" class="button-predict">
-          Guess the Next Word
-        </button>
-        <div id="predictionResult">
-          <p id="completedSentence">Your result will show up here ...</p>
-        </div>
+
+        <p>Pick an example from the list of unfinished sentences below and click on the <strong>Guess the Next Word</strong> button to see the computer's suggestion for the next word.</p>
+
+
+
+          <label for="sentenceSelect">Pick a sentence:</label>
+          <select id="sentenceSelect">
+              <option value="">--Choose an unfinished sentence--</option>
+              <option value="The Earth is">"The Earth is ..." </option>
+              <option value="The Stegosaurus's brain was as small as a">"The Stegosaurus's brain was as small as a ..." </option>
+              <option value="Giraffes have the same number of neck bones as">"Giraffes have the same number of neck bones as ..." </option>
+              <option value="The most popular sport in the world is">"The most popular sport in the world is ..." </option>
+              <option value="Anime characters often have colorful">"Anime characters often have colorful ..." </option>
+          </select>
+
+          <button onclick="showPrediction()" class="button-predict">Guess the Next Word</button>
+          <div id="predictionResult">
+              <p id="completedSentence">Your result will show up here ...</p>
+          </div>
       </div>
     </div>
-    <div class="next-button-container">
-      <button class="next-button" onclick="goToNextPage()">Next</button>
-    </div>
+<div class="next-button-container">
+    <button class="next-button" onclick="goToNextPage()">Next</button>
+</div>
 
     <script>
-      function showPrediction() {
-        const sentence = document.getElementById("sentenceSelect").value;
-        const completedSentence = document.getElementById("completedSentence");
-        let prediction = "";
 
-        // Define example predictions based on the selected sentence
-        switch (sentence) {
-          case "The Earth is":
+function showPrediction() {
+    const sentence = document.getElementById('sentenceSelect').value;
+    const completedSentence = document.getElementById('completedSentence');
+    let prediction = '';
+
+    // Define example predictions based on the selected sentence
+    switch (sentence) {
+        case "The Earth is":
             prediction = "round";
             break;
-          case "The Stegosaurus's brain was as small as a":
+        case "The Stegosaurus's brain was as small as a":
             prediction = "walnut";
             break;
-          case "Giraffes have the same number of neck bones as":
+        case "Giraffes have the same number of neck bones as":
             prediction = "humans";
             break;
-          case "The most popular sport in the world is":
+        case "The most popular sport in the world is":
             prediction = "soccer";
             break;
-          case "Anime characters often have colorful":
+        case "Anime characters often have colorful":
             prediction = "hair";
             break;
-          default:
+        default:
             return;
-        }
+    }
 
-        completedSentence.textContent = `${sentence} ${prediction}...`;
-        completedSentence.style.color = "#000";
-        completedSentence.style.fontStyle = "normal";
-      }
+    completedSentence.textContent = `${sentence} ${prediction}...`;
+    completedSentence.style.color = "#000";
+    completedSentence.style.fontStyle = "normal";
+}
 
-      function goToNextPage() {
-        window.location.href = "/index";
-      }
+function goToNextPage() {
+    window.location.href = '/index';
+}
+
     </script>
-  </body>
+{% include "_credit_footer.html" %}
+</body>
 </html>

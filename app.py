@@ -10,6 +10,23 @@ nltk.download('punkt', quiet=True)
 nltk.download('punkt_tab', quiet=True)
 
 app = Flask(__name__)
+app.config['TEMPLATES_AUTO_RELOAD'] = True
+
+CREDIT = {
+    'author': 'Saniya Vahedian Movahed',
+    'affiliation': 'University of Texas at San Antonio',
+    'paper_title': 'From Pre-Conceptions to Theories: How Middle School Student Ideas about Predictive Text Evolve after Interaction with a New Software Tool',
+    'paper_venue': 'Extended Abstracts of the CHI Conference on Human Factors in Computing Systems (CHI EA ’25)',
+    'paper_url': 'https://doi.org/10.1145/3706599.3719789',
+    'github_url': '',
+    'funding': '',
+}
+
+
+@app.context_processor
+def inject_credit():
+    return {'credit': CREDIT}
+
 
 class NGramModel:
     """
@@ -59,6 +76,14 @@ def introduction():
 @app.route('/index', methods=['GET'])
 def index():
     return render_template('index.html')
+
+
+@app.route('/lesson_materials')
+def lesson_materials():
+    section = request.args.get('section', 'slides')
+    if section not in ('pre', 'survey', 'slides'):
+        section = 'slides'
+    return render_template('lesson_materials.html', section=section, slide_count=17)
 
 
 @app.route('/analyze', methods=['POST'])
