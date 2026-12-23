@@ -465,7 +465,7 @@
         margin: 0 !important;
         padding: 6px 15px !important;
         width: auto !important;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
         z-index: 10;
         border: none;
         border-radius: 5px;
@@ -711,6 +711,61 @@
           width: 100%;
         }
       }
+
+      @keyframes pulse-attention {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.9);
+        }
+        70% {
+          transform: scale(1.08);
+          box-shadow: 0 0 0 15px rgba(0, 123, 255, 0);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+        }
+      }
+
+      .steps-container button.attention-grabber {
+        background-color: #0069d9 !important;
+        animation: pulse-attention 1.2s infinite;
+        scroll-margin: 90px;
+      }
+
+      .steps-container button:disabled,
+      select:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .example-hint {
+        display: none;
+        background-color: #e3f2fd;
+        border-left: 4px solid #0069d9;
+        color: #333;
+        border-radius: 6px;
+        padding: 8px 10px;
+        margin: 6px 0;
+        font-size: 16px;
+        font-weight: bold;
+        line-height: 1.35;
+      }
+
+      .example-hint.show {
+        display: block;
+      }
+
+      .step1:has(.example-hint.show) .left p,
+      .step2:has(.example-hint.show) .note {
+        display: none;
+      }
+
+      @media (min-width: 1001px) {
+        .step3:has(.example-hint.show) #result {
+          height: 350px !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -743,6 +798,7 @@
               Type the beginning of a sentence to see how the model performs
               without prior data:
             </p>
+            <div id="hint1" class="example-hint" aria-live="polite"></div>
             <div class="input-container">
               <input
                 type="text"
@@ -750,7 +806,9 @@
                 placeholder="e.g. The sky is"
                 autocomplete="off"
               />
-              <button onclick="testPrediction()">Guess the Next Word</button>
+              <button id="step1Guess" onclick="testPrediction()">
+                Guess the Next Word
+              </button>
             </div>
           </div>
           <div id="result1" class="result">
@@ -769,6 +827,7 @@
               model learn patterns in how words follow each other, improving its
               ability to guess the next word.
             </small>
+            <div id="hint2" class="example-hint" aria-live="polite"></div>
             <div class="sentence-inputs">
               <div class="input-with-button">
                 <textarea
@@ -776,7 +835,11 @@
                   placeholder="e.g. The sky is blue and yellow ..."
                   autocomplete="off"
                 ></textarea>
-                <button onclick="addToHistory()" class="inner-btn add-btn">
+                <button
+                  id="step2Add"
+                  onclick="addToHistory()"
+                  class="inner-btn add-btn"
+                >
                   Add
                 </button>
               </div>
@@ -787,7 +850,11 @@
                   placeholder="Your added sentences will appear here as history..."
                   readonly
                 ></textarea>
-                <button onclick="clearHistory()" class="inner-btn clear-btn">
+                <button
+                  id="step2Clear"
+                  onclick="clearHistory()"
+                  class="inner-btn clear-btn"
+                >
                   Clear
                 </button>
               </div>
@@ -812,13 +879,18 @@
               at the last word as a clue (which is 1 word) to predict the
               upcoming word.
             </small>
+            <div id="hint3" class="example-hint" aria-live="polite"></div>
             <select id="n">
               <option value="2">2 (Bigram)</option>
               <option value="3">3 (Trigram)</option>
               <option value="4">4 (4-gram)</option>
             </select>
-            <button onclick="analyzeSentences()">Guess the Next Word!</button>
-            <button onclick="displayNextPrediction()">Generate Examples</button>
+            <button id="step3Guess" onclick="analyzeSentences()">
+              Guess the Next Word!
+            </button>
+            <button id="step3Examples" onclick="displayNextPrediction()">
+              Generate Examples
+            </button>
           </div>
           <div id="result" class="result">
             <p>Test results will appear here.</p>
@@ -1717,8 +1789,89 @@
         analyzeSentences(true);
       }
 
+      const exampleContext = "The sky is";
+      const exampleSentences =
+        "The sky is blue. The grass is green. The sky is blue and the sun is yellow. At night the sky is dark.";
+      const exampleSteps = ["step1Guess", "step2Add", "step3Guess"];
+      const exampleHints = [
+        `Everyone starts with the same example: "${exampleContext}". Click the flashing button to see what the model guesses before it has any sentences.`,
+        "The model has no sentences to learn from yet. Here are some for it. Click the flashing Add button.",
+        `The model now has sentences to learn from. Click the flashing button to see its guess for "${exampleContext}".`,
+      ];
+      const yourTurnHint =
+        "Now it's your turn! Type your own sentence in Step 1. In Step 2, click Clear and add your own sentences. Then guess again. You can also change the N-gram size in Step 3.";
+
+      function showHint(step, text) {
+        [1, 2, 3].forEach((i) => {
+          const hint = document.getElementById("hint" + i);
+          hint.classList.toggle("show", i === step);
+          hint.textContent = i === step ? text : "";
+        });
+      }
+
+      function lockExample(locked) {
+        document.getElementById("input_sentence").readOnly = locked;
+        document.getElementById("sentence1").readOnly = locked;
+        document.getElementById("n").disabled = locked;
+        ["step2Clear", "step3Examples"].forEach((id) => {
+          document.getElementById(id).disabled = locked;
+        });
+      }
+
+      function goToExampleStep(step) {
+        exampleSteps.forEach((id, i) => {
+          const button = document.getElementById(id);
+          const active = i === step - 1;
+          button.classList.toggle("attention-grabber", active);
+          button.disabled = !active;
+        });
+        showHint(step, exampleHints[step - 1]);
+        if (step === 2) {
+          document.getElementById("sentence1").value = exampleSentences;
+        }
+        if (step > 1) {
+          document
+            .getElementById(exampleSteps[step - 1])
+            .scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      function finishExample() {
+        exampleSteps.forEach((id) => {
+          const button = document.getElementById(id);
+          button.classList.remove("attention-grabber");
+          button.disabled = false;
+        });
+        lockExample(false);
+        showHint(3, yourTurnHint);
+        document
+          .getElementById("input_sentence")
+          .addEventListener("input", () => showHint(0, ""), { once: true });
+      }
+
+      function startExample() {
+        document.getElementById("input_sentence").value = exampleContext;
+        document.getElementById("sentence1").value = "";
+        document.getElementById("sentenceHistory").value = "";
+        document.getElementById("n").value = "2";
+        updateNgramContext();
+        lockExample(true);
+        goToExampleStep(1);
+        exampleSteps.forEach((id, i) => {
+          document.getElementById(id).addEventListener(
+            "click",
+            () => {
+              if (i + 1 < exampleSteps.length) goToExampleStep(i + 2);
+              else finishExample();
+            },
+            { once: true },
+          );
+        });
+      }
+
       document.addEventListener("DOMContentLoaded", function () {
         // Initialization if needed
+        startExample();
       });
     </script>
   {% include "_credit_footer.html" %}
